@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online tools and AI utilities for all your needs. 145+ tools for PDF, SEO, images, videos, and more.">
+    <meta property="og:title" content="Multi-Tools - Free Online Tools & AI Utilities">
+    <meta property="og:description" content="All-in-one platform with 145+ free online tools for productivity, content creation, and more.">
+    <meta property="og:image" content="https://example.com/og-image.jpg">
+    <meta property="og:url" content="https://multitools.example.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Multi-Tools - Free Online Tools & AI Utilities</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Multi-Tools",
+      "url": "https://multitools.example.com",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://multitools.example.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Multi-Tools",
+      "url": "https://multitools.example.com",
+      "logo": "https://multitools.example.com/logo.svg",
+      "sameAs": [
+        "https://twitter.com/multitools",
+        "https://facebook.com/multitools",
+        "https://linkedin.com/company/multitools"
+      ]
+    }
+    </script>
+    <style>
+    /* CSS Variables */
+    :root {
+        --primary: #4361ee;
+        --primary-dark: #3a56d4;
+        --secondary: #7209b7;
+        --accent: #f72585;
+        --success: #4cc9f0;
+        --warning: #f9c74f;
+        --danger: #f94144;
+        --dark: #212529;
+        --dark-light: #343a40;
+        --gray: #6c757d;
+        --gray-light: #ced4da;
+        --light: #f8f9fa;
+        --white: #ffffff;
+        
+        --border-radius: 12px;
+        --border-radius-sm: 8px;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+        --transition: all 0.3s ease;
+        --transition-fast: all 0.15s ease;
+        
+        --container-width: 1200px;
+        --header-height: 80px;
+    }
+
+    /* Reset & Base Styles */
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+        line-height: 1.6;
+        color: var(--dark);
+        background-color: var(--light);
+        overflow-x: hidden;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    button {
+        cursor: pointer;
+        font-family: inherit;
+        border: none;
+        background: none;
+    }
+
+    input, textarea {
+        font-family: inherit;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+        line-height: 1.2;
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    h3 {
+        font-size: 1.75rem;
+    }
+
+    h4 {
+        font-size: 1.5rem;
+    }
+
+    h5 {
+        font-size: 1.25rem;
+    }
+
+    h6 {
+        font-size: 1.1rem;
+    }
+
+    p {
+        margin-bottom: 1rem;
+    }
+
+    /* Utility Classes */
+    .container {
+        width: 100%;
+        max-width: var(--container-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .d-none {
+        display: none !important;
+    }
+
+    .d-flex {
+        display: flex;
+    }
+
+    .justify-content-center {
+        justify-content: center;
+    }
+
+    .align-items-center {
+        align-items: center;
+    }
+
+    .flex-wrap {
+        flex-wrap: wrap;
+    }
+
+    /* Component Styles */
+    /* Header */
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: var(--header-height);
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        z-index: 1000;
+        transition: var(--transition);
+    }
+
+    .header--scrolled {
+        height: 70px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .header__container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+    }
+
+    .header__logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 700;
+        font-size: 1.5rem;
+    }
+
+    .header__logo-icon {
+        width: 32px;
+        height: 32px;
+        color: var(--primary);
+    }
+
+    .header__nav {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .header__nav-list {
+        display: flex;
+        list-style: none;
+        gap: 1.5rem;
+    }
+
+    .header__nav-link {
+        font-weight: 500;
+        transition: var(--transition-fast);
+        position: relative;
+    }
+
+    .header__nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--primary);
+        transition: var(--transition-fast);
+    }
+
+    .header__nav-link:hover::after,
+    .header__nav-link:focus::after {
+        width: 100%;
+    }
+
+    .header__cta {
+        padding: 0.6rem 1.2rem;
+        background-color: var(--primary);
+        color: white;
+        border-radius: var(--border-radius-sm);
+        font-weight: 600;
+        transition: var(--transition);
+    }
+
+    .header__cta:hover,
+    .header__cta:focus {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+    .header__menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+    }
+
+    .header__menu-toggle span {
+        height: 3px;
+        width: 100%;
+        background-color: var(--dark);
+        border-radius: 3px;
+        transition: var(--transition);
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: calc(var(--header-height) + 2rem) 0 4rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero__container {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+    }
+
+    .hero__content {
+        flex: 1;
+    }
+
+    .hero__headline {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .hero__subheadline {
+        font-size: 1.2rem;
+        color: var(--gray);
+        margin-bottom: 2rem;
+        max-width: 600px;
+    }
+
+    .hero__search {
+        position: relative;
+        max-width: 600px;
+        margin-bottom: 2rem;
+    }
+
+    .hero__search-input {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        border-radius: var(--border-radius);
+        border: 1px solid var(--gray-light);
+        font-size: 1rem;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+
+    .hero__search-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+    }
+
+    .hero__search-icon {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray);
+    }
+
+    .hero__categories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-bottom: 2rem;
+    }
+
+    .hero__category-chip {
+        padding: 0.5rem 1rem;
+        background-color: white;
+        border: 1px solid var(--gray-light);
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: var(--transition-fast);
+        cursor: pointer;
+    }
+
+    .hero__category-chip:hover,
+    .hero__category-chip:focus {
+        background-color: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        transform: translateY(-2px);
+    }
+
+    .hero__illustration {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hero__illustration svg {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Features Section */
+    .features {
+        padding: 5rem 0;
+        background-color: var(--white);
+    }
+
+    .features__header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .features__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .features__card {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        text-align: center;
+    }
+
+    .features__card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .features__icon {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 1.5rem;
+        color: var(--primary);
+    }
+
+    .features__title {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .features__description {
+        color: var(--gray);
+    }
+
+    .stats {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 4rem;
+        flex-wrap: wrap;
+    }
+
+    .stats__item {
+        text-align: center;
+    }
+
+    .stats__number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .stats__label {
+        color: var(--gray);
+        font-size: 0.9rem;
+    }
+
+    /* Tools Section */
+    .tools {
+        padding: 5rem 0;
+        background-color: var(--light);
+    }
+
+    .tools__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .tools__filter {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .tools__sort {
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--gray-light);
+        border-radius: var(--border-radius-sm);
+        background-color: var(--white);
+        cursor: pointer;
+    }
+
+    .tools__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .tools__card {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.5s ease forwards;
+    }
+
+    .tools__card--skeleton {
+        min-height: 180px;
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+    }
+
+    @keyframes loading {
+        0% {
+            background-position: 200% 0;
+        }
+        100% {
+            background-position: -200% 0;
+        }
+    }
+
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .tools__card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .tools__card-content {
+        padding: 1.5rem;
+    }
+
+    .tools__card-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        gap: 0.75rem;
+    }
+
+    .tools__card-icon {
+        width: 32px;
+        height: 32px;
+        color: var(--primary);
+        flex-shrink: 0;
+    }
+
+    .tools__card-title {
+        font-size: 1.1rem;
+        margin-bottom: 0;
+    }
+
+    .tools__card-description {
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+    }
+
+    .tools__card-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .tools__card-category {
+        font-size: 0.75rem;
+        color: var(--gray);
+        background-color: var(--light);
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+    }
+
+    .tools__card-button {
+        padding: 0.5rem 1rem;
+        background-color: var(--primary);
+        color: white;
+        border-radius: var(--border-radius-sm);
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: var(--transition);
+    }
+
+    .tools__card-button:hover,
+    .tools__card-button:focus {
+        background-color: var(--primary-dark);
+    }
+
+    .tools__ai-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background-color: var(--accent);
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+    }
+
+    .tools__load-more {
+        display: block;
+        margin: 0 auto;
+        padding: 0.75rem 2rem;
+        background-color: var(--white);
+        color: var(--primary);
+        border: 1px solid var(--primary);
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        transition: var(--transition);
+    }
+
+    .tools__load-more:hover,
+    .tools__load-more:focus {
+        background-color: var(--primary);
+        color: white;
+    }
+
+    /* Categories Section */
+    .categories {
+        padding: 5rem 0;
+        background-color: var(--white);
+    }
+
+    .categories__header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .categories__carousel {
+        display: flex;
+        overflow-x: auto;
+        gap: 1.5rem;
+        padding: 1rem 0.5rem;
+        scrollbar-width: thin;
+        -ms-overflow-style: none;
+        scroll-behavior: smooth;
+    }
+
+    .categories__carousel::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .categories__carousel::-webkit-scrollbar-thumb {
+        background-color: var(--gray-light);
+        border-radius: 3px;
+    }
+
+    .categories__item {
+        flex: 0 0 auto;
+        width: 200px;
+        background-color: var(--light);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        text-align: center;
+        transition: var(--transition);
+        cursor: pointer;
+    }
+
+    .categories__item:hover {
+        background-color: var(--primary);
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .categories__icon {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 1rem;
+        color: var(--primary);
+    }
+
+    .categories__item:hover .categories__icon {
+        color: white;
+    }
+
+    .categories__name {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .categories__count {
+        font-size: 0.9rem;
+        color: var(--gray);
+    }
+
+    .categories__item:hover .categories__count {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Featured Tools Section */
+    .featured {
+        padding: 5rem 0;
+        background-color: var(--light);
+    }
+
+    .featured__header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .featured__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .featured__card {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+
+    .featured__card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .featured__image {
+        height: 180px;
+        background-color: var(--gray-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .featured__content {
+        padding: 1.5rem;
+    }
+
+    .featured__title {
+        font-size: 1.25rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .featured__description {
+        color: var(--gray);
+        margin-bottom: 1.5rem;
+    }
+
+    .featured__button {
+        padding: 0.6rem 1.2rem;
+        background-color: var(--primary);
+        color: white;
+        border-radius: var(--border-radius-sm);
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    .featured__button:hover,
+    .featured__button:focus {
+        background-color: var(--primary-dark);
+    }
+
+    /* CTA Section */
+    .cta {
+        padding: 5rem 0;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        color: white;
+        text-align: center;
+    }
+
+    .cta__headline {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .cta__subheadline {
+        font-size: 1.2rem;
+        margin-bottom: 2.5rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        opacity: 0.9;
+    }
+
+    .cta__form {
+        display: flex;
+        max-width: 500px;
+        margin: 0 auto;
+        gap: 1rem;
+    }
+
+    .cta__input {
+        flex: 1;
+        padding: 1rem 1.5rem;
+        border-radius: var(--border-radius);
+        border: none;
+        font-size: 1rem;
+    }
+
+    .cta__input:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+    }
+
+    .cta__button {
+        padding: 1rem 2rem;
+        background-color: var(--accent);
+        color: white;
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        transition: var(--transition);
+        white-space: nowrap;
+    }
+
+    .cta__button:hover,
+    .cta__button:focus {
+        background-color: #e50c72;
+        transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .footer {
+        background-color: var(--dark);
+        color: white;
+        padding: 4rem 0 2rem;
+    }
+
+    .footer__container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .footer__logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .footer__logo-icon {
+        width: 32px;
+        height: 32px;
+        color: var(--primary);
+    }
+
+    .footer__description {
+        color: var(--gray-light);
+        margin-bottom: 1.5rem;
+    }
+
+    .footer__heading {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-bottom: 0.5rem;
+    }
+
+    .footer__heading::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 30px;
+        height: 2px;
+        background-color: var(--primary);
+    }
+
+    .footer__links {
+        list-style: none;
+    }
+
+    .footer__link-item {
+        margin-bottom: 0.75rem;
+    }
+
+    .footer__link {
+        color: var(--gray-light);
+        transition: var(--transition-fast);
+    }
+
+    .footer__link:hover,
+    .footer__link:focus {
+        color: white;
+    }
+
+    .footer__social {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .footer__social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: var(--dark-light);
+        border-radius: 50%;
+        transition: var(--transition);
+    }
+
+    .footer__social-link:hover,
+    .footer__social-link:focus {
+        background-color: var(--primary);
+        transform: translateY(-3px);
+    }
+
+    .footer__social-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .footer__bottom {
+        border-top: 1px solid var(--dark-light);
+        padding-top: 2rem;
+        text-align: center;
+        color: var(--gray-light);
+        font-size: 0.9rem;
+    }
+
+    /* Modal */
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        padding: 1rem;
+    }
+
+    .modal--open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal__content {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        width: 100%;
+        max-width: 800px;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        transform: scale(0.9);
+        transition: transform 0.3s ease;
+    }
+
+    .modal--open .modal__content {
+        transform: scale(1);
+    }
+
+    .modal__close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--light);
+        border-radius: 50%;
+        z-index: 10;
+        cursor: pointer;
+        transition: var(--transition-fast);
+    }
+
+    .modal__close:hover {
+        background-color: var(--gray-light);
+    }
+
+    .modal__close-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .modal__header {
+        padding: 2rem 2rem 1rem;
+        border-bottom: 1px solid var(--gray-light);
+    }
+
+    .modal__title {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .modal__icon {
+        width: 32px;
+        height: 32px;
+        color: var(--primary);
+    }
+
+    .modal__category {
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .modal__description {
+        margin-bottom: 1.5rem;
+    }
+
+    .modal__body {
+        padding: 1.5rem 2rem;
+    }
+
+    .modal__demo {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background-color: var(--light);
+        border-radius: var(--border-radius);
+    }
+
+    .modal__demo-title {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+    }
+
+    .modal__actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .modal__button {
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--border-radius-sm);
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    .modal__button--primary {
+        background-color: var(--primary);
+        color: white;
+    }
+
+    .modal__button--primary:hover,
+    .modal__button--primary:focus {
+        background-color: var(--primary-dark);
+    }
+
+    .modal__button--secondary {
+        background-color: var(--light);
+        color: var(--dark);
+    }
+
+    .modal__button--secondary:hover,
+    .modal__button--secondary:focus {
+        background-color: var(--gray-light);
+    }
+
+    /* Tool-specific styles */
+    .tool-demo {
+        margin-bottom: 1.5rem;
+    }
+
+    .tool-demo__input,
+    .tool-demo__output {
+        margin-bottom: 1rem;
+    }
+
+    .tool-demo__label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .tool-demo__textarea,
+    .tool-demo__input-field {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid var(--gray-light);
+        border-radius: var(--border-radius-sm);
+        font-family: inherit;
+    }
+
+    .tool-demo__textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .tool-demo__button {
+        padding: 0.6rem 1.2rem;
+        background-color: var(--primary);
+        color: white;
+        border-radius: var(--border-radius-sm);
+        font-weight: 500;
+        transition: var(--transition);
+        margin-top: 0.5rem;
+    }
+
+    .tool-demo__button:hover,
+    .tool-demo__button:focus {
+        background-color: var(--primary-dark);
+    }
+
+    .tool-demo__result {
+        margin-top: 1rem;
+        padding: 1rem;
+        background-color: var(--white);
+        border-radius: var(--border-radius-sm);
+        border: 1px solid var(--gray-light);
+    }
+
+    .tool-demo__image-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .tool-demo__image-wrapper {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .tool-demo__image {
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--border-radius-sm);
+    }
+
+    .tool-demo__image-info {
+        font-size: 0.8rem;
+        color: var(--gray);
+        margin-top: 0.5rem;
+    }
+
+    .tool-demo__qr-code {
+        display: flex;
+        justify-content: center;
+        margin: 1rem 0;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+        h1 {
+            font-size: 2.2rem;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+        }
+        
+        .hero__container {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .hero__headline {
+            font-size: 2.5rem;
+        }
+        
+        .hero__categories {
+            justify-content: center;
+        }
+        
+        .header__nav {
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            flex-direction: column;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .header__nav--open {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .header__nav-list {
+            flex-direction: column;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .header__menu-toggle {
+            display: flex;
+        }
+        
+        .header__menu-toggle--open span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        
+        .header__menu-toggle--open span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .header__menu-toggle--open span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+        
+        .cta__form {
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 768px) {
+        :root {
+            --header-height: 70px;
+        }
+        
+        h1 {
+            font-size: 2rem;
+        }
+        
+        h2 {
+            font-size: 1.6rem;
+        }
+        
+        .hero__headline {
+            font-size: 2rem;
+        }
+        
+        .tools__header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .tools__filter {
+            justify-content: center;
+        }
+        
+        .modal__actions {
+            flex-direction: column;
+        }
+        
+        .footer__container {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .container {
+            padding: 0 1rem;
+        }
+        
+        .hero {
+            padding: calc(var(--header-height) + 1rem) 0 2rem;
+        }
+        
+        .hero__headline {
+            font-size: 1.8rem;
+        }
+        
+        .hero__subheadline {
+            font-size: 1rem;
+        }
+        
+        .features,
+        .tools,
+        .categories,
+        .featured,
+        .cta {
+            padding: 3rem 0;
+        }
+        
+        .stats {
+            gap: 2rem;
+        }
+        
+        .stats__number {
+            font-size: 2rem;
+        }
+        
+        .tools__grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .cta__headline {
+            font-size: 2rem;
+        }
+        
+        .modal__header,
+        .modal__body {
+            padding: 1.5rem;
+        }
+    }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header__container">
+            <a href="/" class="header__logo">
+                <svg class="header__logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>MultiTools</span>
+            </a>
+            
+            <nav class="header__nav" id="header-nav">
+                <ul class="header__nav-list">
+                    <li><a href="#" class="header__nav-link">Home</a></li>
+                    <li><a href="#" class="header__nav-link">Tools</a></li>
+                    <li><a href="#" class="header__nav-link">Categories</a></li>
+                    <li><a href="#" class="header__nav-link">Blog</a></li>
+                    <li><a href="#" class="header__nav-link">About</a></li>
+                    <li><a href="#" class="header__nav-link">Contact</a></li>
+                </ul>
+                <a href="#tools" class="header__cta">Explore Tools</a>
+            </nav>
+            
+            <button class="header__menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero__container">
+            <div class="hero__content">
+                <h1 class="hero__headline">Free Online Tools & AI Utilities — All in One Place</h1>
+                <p class="hero__subheadline">Streamline your workflow with our collection of 145+ free tools for content creation, productivity, and more. No registration required.</p>
+                
+                <div class="hero__search">
+                    <input type="text" class="hero__search-input" id="search-input" placeholder="Search 145+ tools — e.g., QR Code, PDF to Word, AI Writer" aria-label="Search tools">
+                    <svg class="hero__search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+                
+                <div class="hero__categories" id="category-chips">
+                    <button class="hero__category-chip" data-category="all">All Tools</button>
+                    <button class="hero__category-chip" data-category="ai">AI Tools</button>
+                    <button class="hero__category-chip" data-category="pdf">PDF Tools</button>
+                    <button class="hero__category-chip" data-category="seo">SEO Tools</button>
+                    <button class="hero__category-chip" data-category="text">Text Tools</button>
+                    <button class="hero__category-chip" data-category="image">Image Tools</button>
+                    <button class="hero__category-chip" data-category="video">Video Tools</button>
+                    <button class="hero__category-chip" data-category="calculator">Calculators</button>
+                </div>
+            </div>
+            
+            <div class="hero__illustration">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#4361ee;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#7209b7;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#grad1)" d="M450,200c0,82.8-67.2,150-150,150S150,282.8,150,200s67.2-150,150-150S450,117.2,450,200z" opacity="0.1"/>
+                    <circle cx="300" cy="200" r="130" fill="url(#grad1)" opacity="0.8"/>
+                    <circle cx="300" cy="200" r="100" fill="white"/>
+                    <g stroke="#4361ee" stroke-width="2">
+                        <path d="M250,170h100v60H250V170z" fill="white"/>
+                        <circle cx="230" cy="150" r="15" fill="white"/>
+                        <circle cx="370" cy="150" r="15" fill="white"/>
+                        <path d="M280,250c0,11-8.9,20-20,20s-20-9-20-20s8.9-20,20-20S280,239,280,250z" fill="white"/>
+                        <path d="M360,250c0,11-8.9,20-20,20s-20-9-20-20s8.9-20,20-20S360,239,360,250z" fill="white"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features__header">
+                <h2>Why Choose MultiTools?</h2>
+                <p>Our platform offers everything you need to boost your productivity</p>
+            </div>
+            
+            <div class="features__grid">
+                <div class="features__card">
+                    <svg class="features__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <h3 class="features__title">Fast & Reliable</h3>
+                    <p class="features__description">All tools process your data locally in the browser for maximum speed and privacy.</p>
+                </div>
+                
+                <div class="features__card">
+                    <svg class="features__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20"></path>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    <h3 class="features__title">100% Free</h3>
+                    <p class="features__description">Access all tools without any cost. No hidden fees or premium paywalls.</p>
+                </div>
+                
+                <div class="features__card">
+                    <svg class="features__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                    <h3 class="features__title">No Ads Option</h3>
+                    <p class="features__description">Enjoy an ad-free experience with our premium option for uninterrupted work.</p>
+                </div>
+                
+                <div class="features__card">
+                    <svg class="features__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <h3 class="features__title">AI-Powered</h3>
+                    <p class="features__description">Leverage cutting-edge AI technology for smarter, more efficient tools.</p>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stats__item">
+                    <div class="stats__number" id="tools-count">145</div>
+                    <div class="stats__label">Tools Available</div>
+                </div>
+                
+                <div class="stats__item">
+                    <div class="stats__number" id="users-count">100</div>
+                    <div class="stats__label">Thousand Monthly Users</div>
+                </div>
+                
+                <div class="stats__item">
+                    <div class="stats__number" id="process-count">1.5</div>
+                    <div class="stats__label">Million Files Processed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="tools" id="tools">
+        <div class="container">
+            <div class="tools__header">
+                <h2>All Tools</h2>
+                <div class="tools__filter">
+                    <select class="tools__sort" id="sort-select">
+                        <option value="popular">Popular</option>
+                        <option value="new">New</option>
+                        <option value="az">A-Z</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="tools__grid" id="tools-grid">
+                <!-- Tools will be populated by JavaScript -->
+            </div>
+            
+            <button class="tools__load-more" id="load-more">Load More Tools</button>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="categories__header">
+                <h2>Browse by Category</h2>
+                <p>Find the perfect tool for your specific needs</p>
+            </div>
+            
+            <div class="categories__carousel" id="categories-carousel">
+                <!-- Categories will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Tools Section -->
+    <section class="featured">
+        <div class="container">
+            <div class="featured__header">
+                <h2>Featured Tools</h2>
+                <p>Most popular tools among our users</p>
+            </div>
+            
+            <div class="featured__grid" id="featured-grid">
+                <!-- Featured tools will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2 class="cta__headline">Start Using Our Tools Today</h2>
+            <p class="cta__subheadline">Join thousands of satisfied users who boost their productivity with our tools</p>
+            
+            <form class="cta__form" id="signup-form">
+                <input type="email" class="cta__input" placeholder="Enter your email" aria-label="Your email address" required>
+                <button type="submit" class="cta__button">Get Started</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__container">
+                <div>
+                    <div class="footer__logo">
+                        <svg class="footer__logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        <span>MultiTools</span>
+                    </div>
+                    <p class="footer__description">Your all-in-one platform for free online tools and utilities.</p>
+                    
+                    <div class="footer__social">
+                        <a href="#" class="footer__social-link" aria-label="Facebook">
+                            <svg class="footer__social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Twitter">
+                            <svg class="footer__social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Instagram">
+                            <svg class="footer__social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="LinkedIn">
+                            <svg class="footer__social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer__heading">Tools</h3>
+                    <ul class="footer__links">
+                        <li class="footer__link-item"><a href="#" class="footer__link">AI Tools</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">PDF Tools</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">SEO Tools</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Text Tools</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Image Tools</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer__heading">Company</h3>
+                    <ul class="footer__links">
+                        <li class="footer__link-item"><a href="#" class="footer__link">About Us</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Blog</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Careers</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Contact</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer__heading">Support</h3>
+                    <ul class="footer__links">
+                        <li class="footer__link-item"><a href="#" class="footer__link">Help Center</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">FAQ</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Feedback</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Report an Issue</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Request a Tool</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- ADSENSE_PLACEHOLDER -->
+            
+            <div class="footer__bottom">
+                <p>&copy; 2023 MultiTools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tool Preview Modal -->
+    <div class="modal" id="tool-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal__content">
+            <button class="modal__close" id="modal-close" aria-label="Close modal">
+                <svg class="modal__close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <div class="modal__header">
+                <h3 class="modal__title" id="modal-title">
+                    <span class="modal__icon" id="modal-icon"></span>
+                    <span id="modal-tool-name">Tool Name</span>
+                </h3>
+                <p class="modal__category" id="modal-category">Category</p>
+                <p class="modal__description" id="modal-description">Tool description will appear here.</p>
+            </div>
+            
+            <div class="modal__body">
+                <div id="modal-demo-content">
+                    <!-- Demo content will be populated by JavaScript -->
+                </div>
+                
+                <div class="modal__actions">
+                    <button class="modal__button modal__button--primary" id="try-inline">Try Inline</button>
+                    <button class="modal__button modal__button--secondary" id="open-full-tool">Open Full Tool</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Developer Notes:
+    // 1. This is a self-contained HTML file with all CSS and JS included
+    // 2. For WordPress integration: 
+    //    - Paste this entire code into a WordPress Custom HTML block or page
+    //    - Or create a page template file in your theme and include this content
+    // 3. Replace the demo tools with actual implementations as needed
+    // 4. Add your AdSense code where the ADSENSE_PLACEHOLDER comment is located
+    // 5. Update the TOOLS array with your actual tool data if needed
+
+    // UI Text for easy localization
+    const STRINGS = {
+        searchPlaceholder: "Search 145+ tools — e.g., QR Code, PDF to Word, AI Writer",
+        allTools: "All Tools",
+        openTool: "Open",
+        tryInline: "Try Inline",
+        openFullTool: "Open Full Tool",
+        loadMore: "Load More Tools",
+        noResults: "No tools found matching your search.",
+        featuredTools: "Featured Tools",
+        browseByCategory: "Browse by Category",
+        toolsAvailable: "Tools Available",
+        monthlyUsers: "Thousand Monthly Users",
+        filesProcessed: "Million Files Processed",
+        signUpPlaceholder: "Enter your email",
+        signUpButton: "Get Started"
+    };
+
+    // Tool data - 145 tools across 8 categories
+    const TOOLS = [
+        // AI Tools (24)
+        { id: 1, name: "AI Article Writer", category: "ai", shortDesc: "Generate high-quality articles with AI", icon: "ai", tags: ["writing", "content"], aiPowered: true, demoExample: null },
+        { id: 2, name: "AI Paraphraser", category: "ai", shortDesc: "Rephrase text while keeping the original meaning", icon: "ai", tags: ["writing", "text"], aiPowered: true, demoExample: null },
+        { id: 3, name: "AI Summarizer", category: "ai", shortDesc: "Summarize long articles and documents", icon: "ai", tags: ["writing", "text"], aiPowered: true, demoExample: null },
+        { id: 4, name: "AI Story Generator", category: "ai", shortDesc: "Create engaging stories with AI", icon: "ai", tags: ["writing", "creative"], aiPowered: true, demoExample: null },
+        { id: 5, name: "AI Chatbot", category: "ai", shortDesc: "Interactive AI conversation tool", icon: "ai", tags: ["conversation", "assistant"], aiPowered: true, demoExample: null },
+        { id: 6, name: "AI Image Generator", category: "ai", shortDesc: "Generate images from text descriptions", icon: "ai", tags: ["image", "art"], aiPowered: true, demoExample: null },
+        { id: 7, name: "AI Background Remover", category: "ai", shortDesc: "Remove image backgrounds automatically", icon: "ai", tags: ["image", "editing"], aiPowered: true, demoExample: null },
+        { id: 8, name: "AI Face Swap Tool", category: "ai", shortDesc: "Swap faces in photos with AI", icon: "ai", tags: ["image", "fun"], aiPowered: true, demoExample: null },
+        { id: 9, name: "AI Voice Generator", category: "ai", shortDesc: "Generate realistic voiceovers from text", icon: "ai", tags: ["audio", "voice"], aiPowered: true, demoExample: null },
+        { id: 10, name: "AI Music Generator", category: "ai", shortDesc: "Create original music with AI", icon: "ai", tags: ["audio", "music"], aiPowered: true, demoExample: null },
+        { id: 11, name: "AI Logo Generator", category: "ai", shortDesc: "Design professional logos automatically", icon: "ai", tags: ["design", "branding"], aiPowered: true, demoExample: null },
+        { id: 12, name: "AI Code Generator", category: "ai", shortDesc: "Generate code from natural language", icon: "ai", tags: ["development", "coding"], aiPowered: true, demoExample: null },
+        { id: 13, name: "AI Resume Builder", category: "ai", shortDesc: "Create professional resumes with AI", icon: "ai", tags: ["career", "productivity"], aiPowered: true, demoExample: null },
+        { id: 14, name: "AI Cover Letter Generator", category: "ai", shortDesc: "Write compelling cover letters", icon: "ai", tags: ["career", "writing"], aiPowered: true, demoExample: null },
+        { id: 15, name: "AI Business Idea Generator", category: "ai", shortDesc: "Get innovative business ideas", icon: "ai", tags: ["business", "ideas"], aiPowered: true, demoExample: null },
+        { id: 16, name: "AI YouTube Title Generator", category: "ai", shortDesc: "Create click-worthy YouTube titles", icon: "ai", tags: ["video", "seo"], aiPowered: true, demoExample: null },
+        { id: 17, name: "AI Hashtag Generator", category: "ai", shortDesc: "Generate relevant hashtags for social media", icon: "ai", tags: ["social media", "seo"], aiPowered: true, demoExample: null },
+        { id: 18, name: "AI Meme Generator", category: "ai", shortDesc: "Create memes with AI-powered captions", icon: "ai", tags: ["fun", "social media"], aiPowered: true, demoExample: null },
+        { id: 19, name: "AI Video Script Generator", category: "ai", shortDesc: "Write engaging video scripts", icon: "ai", tags: ["video", "writing"], aiPowered: true, demoExample: null },
+        { id: 20, name: "AI Email Writer", category: "ai", shortDesc: "Compose professional emails quickly", icon: "ai", tags: ["productivity", "writing"], aiPowered: true, demoExample: null },
+        { id: 21, name: "AI Ad Copy Generator", category: "ai", shortDesc: "Create compelling ad copies", icon: "ai", tags: ["marketing", "writing"], aiPowered: true, demoExample: null },
+        { id: 22, name: "AI Translation Tool", category: "ai", shortDesc: "Accurate AI-powered translation", icon: "ai", tags: ["language", "productivity"], aiPowered: true, demoExample: null },
+        { id: 23, name: "AI Grammar & Spell Checker", category: "ai", shortDesc: "Advanced grammar and spelling correction", icon: "ai", tags: ["writing", "editing"], aiPowered: true, demoExample: null },
+        { id: 24, name: "AI Social Media Post Generator", category: "ai", shortDesc: "Create engaging social media content", icon: "ai", tags: ["social media", "content"], aiPowered: true, demoExample: null },
+
+        // PDF & File Tools (20)
+        { id: 25, name: "PDF to Word Converter", category: "pdf", shortDesc: "Convert PDF files to editable Word documents", icon: "pdf", tags: ["conversion", "document"], aiPowered: false, demoExample: null },
+        { id: 26, name: "Word to PDF Converter", category: "pdf", shortDesc: "Convert Word documents to PDF format", icon: "pdf", tags: ["conversion", "document"], aiPowered: false, demoExample: null },
+        { id: 27, name: "PDF to JPG Converter", category: "pdf", shortDesc: "Convert PDF pages to JPG images", icon: "pdf", tags: ["conversion", "image"], aiPowered: false, demoExample: null },
+        { id: 28, name: "JPG to PDF Converter", category: "pdf", shortDesc: "Convert JPG images to PDF documents", icon: "pdf", tags: ["conversion", "image"], aiPowered: false, demoExample: null },
+        { id: 29, name: "PDF Merge Tool", category: "pdf", shortDesc: "Combine multiple PDFs into one document", icon: "pdf", tags: ["edit", "organize"], aiPowered: false, demoExample: null },
+        { id: 30, name: "PDF Split Tool", category: "pdf", shortDesc: "Split PDF into multiple files", icon: "pdf", tags: ["edit", "organize"], aiPowered: false, demoExample: null },
+        { id: 31, name: "PDF Compressor", category: "pdf", shortDesc: "Reduce PDF file size without losing quality", icon: "pdf", tags: ["optimization", "size"], aiPowered: false, demoExample: null },
+        { id: 32, name: "PDF Unlocker", category: "pdf", shortDesc: "Remove password protection from PDFs", icon: "pdf", tags: ["security", "access"], aiPowered: false, demoExample: null },
+        { id: 33, name: "PDF Protector", category: "pdf", shortDesc: "Add password protection to PDF files", icon: "pdf", tags: ["security", "privacy"], aiPowered: false, demoExample: null },
+        { id: 34, name: "PDF Rotate Pages", category: "pdf", shortDesc: "Rotate pages in PDF documents", icon: "pdf", tags: ["edit", "adjust"], aiPowered: false, demoExample: null },
+        { id: 35, name: "Excel to PDF", category: "pdf", shortDesc: "Convert Excel spreadsheets to PDF", icon: "pdf", tags: ["conversion", "document"], aiPowered: false, demoExample: null },
+        { id: 36, name: "PPT to PDF", category: "pdf", shortDesc: "Convert PowerPoint presentations to PDF", icon: "pdf", tags: ["conversion", "document"], aiPowered: false, demoExample: null },
+        { id: 37, name: "PDF to PPT", category: "pdf", shortDesc: "Convert PDF to PowerPoint presentation", icon: "pdf", tags: ["conversion", "document"], aiPowered: false, demoExample: null },
+        { id: 38, name: "PDF to Excel", category: "pdf", shortDesc: "Extract tables from PDF to Excel", icon: "pdf", tags: ["conversion", "data"], aiPowered: false, demoExample: null },
+        { id: 39, name: "OCR (Image to Text)", category: "pdf", shortDesc: "Extract text from images and scanned PDFs", icon: "pdf", tags: ["conversion", "text"], aiPowered: false, demoExample: null },
+        { id: 40, name: "Text to PDF", category: "pdf", shortDesc: "Convert plain text to PDF document", icon: "pdf", tags: ["conversion", "document"], aiPowered: false, demoExample: null },
+        { id: 41, name: "PDF Page Reorder", category: "pdf", shortDesc: "Rearrange pages in a PDF document", icon: "pdf", tags: ["edit", "organize"], aiPowered: false, demoExample: null },
+        { id: 42, name: "PDF to HTML", category: "pdf", shortDesc: "Convert PDF to HTML web page", icon: "pdf", tags: ["conversion", "web"], aiPowered: false, demoExample: null },
+        { id: 43, name: "HTML to PDF", category: "pdf", shortDesc: "Convert web pages to PDF documents", icon: "pdf", tags: ["conversion", "web"], aiPowered: false, demoExample: null },
+        { id: 44, name: "PDF Page Extractor", category: "pdf", shortDesc: "Extract specific pages from PDF", icon: "pdf", tags: ["edit", "extract"], aiPowered: false, demoExample: null },
+
+        // SEO & Web Tools (20)
+        { id: 45, name: "Keyword Generator", category: "seo", shortDesc: "Find relevant keywords for your content", icon: "seo", tags: ["research", "content"], aiPowered: false, demoExample: null },
+        { id: 46, name: "Meta Tag Generator", category: "seo", shortDesc: "Generate optimized meta tags for SEO", icon: "seo", tags: ["optimization", "web"], aiPowered: false, demoExample: null },
+        { id: 47, name: "Backlink Checker", category: "seo", shortDesc: "Analyze backlinks for any website", icon: "seo", tags: ["analysis", "links"], aiPowered: false, demoExample: null },
+        { id: 48, name: "Domain Authority Checker", category: "seo", shortDesc: "Check domain authority and ranking metrics", icon: "seo", tags: ["analysis", "metrics"], aiPowered: false, demoExample: null },
+        { id: 49, name: "Website SEO Analyzer", category: "seo", shortDesc: "Comprehensive SEO analysis for websites", icon: "seo", tags: ["analysis", "optimization"], aiPowered: false, demoExample: null },
+        { id: 50, name: "Plagiarism Checker", category: "seo", shortDesc: "Check content for duplicate text", icon: "seo", tags: ["content", "writing"], aiPowered: false, demoExample: null },
+        { id: 51, name: "Article Rewriter", category: "seo", shortDesc: "Rewrite articles while maintaining meaning", icon: "seo", tags: ["content", "writing"], aiPowered: false, demoExample: null },
+        { id: 52, name: "Broken Link Checker", category: "seo", shortDesc: "Find and fix broken links on websites", icon: "seo", tags: ["analysis", "maintenance"], aiPowered: false, demoExample: null },
+        { id: 53, name: "Website Speed Checker", category: "seo", shortDesc: "Test and analyze website loading speed", icon: "seo", tags: ["performance", "analysis"], aiPowered: false, demoExample: null },
+        { id: 54, name: "Mobile-Friendly Test", category: "seo", shortDesc: "Check if your website is mobile-friendly", icon: "seo", tags: ["analysis", "responsive"], aiPowered: false, demoExample: null },
+        { id: 55, name: "Robots.txt Generator", category: "seo", shortDesc: "Generate robots.txt files for websites", icon: "seo", tags: ["webmaster", "configuration"], aiPowered: false, demoExample: null },
+        { id: 56, name: "Sitemap Generator", category: "seo", shortDesc: "Create XML sitemaps for search engines", icon: "seo", tags: ["webmaster", "seo"], aiPowered: false, demoExample: null },
+        { id: 57, name: "Redirect Checker", category: "seo", shortDesc: "Check HTTP redirect chains and status", icon: "seo", tags: ["analysis", "technical"], aiPowered: false, demoExample: null },
+        { id: 58, name: "WhoIs Lookup", category: "seo", shortDesc: "Get domain registration information", icon: "seo", tags: ["research", "domain"], aiPowered: false, demoExample: null },
+        { id: 59, name: "SSL Checker", category: "seo", shortDesc: "Check SSL certificate status and validity", icon: "seo", tags: ["security", "analysis"], aiPowered: false, demoExample: null },
+        { id: 60, name: "IP Address Finder", category: "seo", shortDesc: "Find IP address of any website", icon: "seo", tags: ["network", "information"], aiPowered: false, demoExample: null },
+        { id: 61, name: "Alexa Rank Checker", category: "seo", shortDesc: "Check Alexa ranking of websites", icon: "seo", tags: ["metrics", "analysis"], aiPowered: false, demoExample: null },
+        { id: 62, name: "SERP Checker", category: "seo", shortDesc: "Check search engine results pages", icon: "seo", tags: ["research", "analysis"], aiPowered: false, demoExample: null },
+        { id: 63, name: "Website Screenshot Tool", category: "seo", shortDesc: "Capture screenshots of any website", icon: "seo", tags: ["visual", "analysis"], aiPowered: false, demoExample: null },
+        { id: 64, name: "UTM Link Generator", category: "seo", shortDesc: "Create UTM tracking parameters for URLs", icon: "seo", tags: ["analytics", "marketing"], aiPowered: false, demoExample: null },
+
+        // Text & Writing Tools (15)
+        { id: 65, name: "Word Counter", category: "text", shortDesc: "Count words, characters, and sentences in text", icon: "text", tags: ["writing", "analysis"], aiPowered: false, demoExample: "wordCount" },
+        { id: 66, name: "Character Counter", category: "text", shortDesc: "Count characters with and without spaces", icon: "text", tags: ["writing", "analysis"], aiPowered: false, demoExample: null },
+        { id: 67, name: "Case Converter", category: "text", shortDesc: "Change text case (upper, lower, title, etc.)", icon: "text", tags: ["formatting", "text"], aiPowered: false, demoExample: null },
+        { id: 68, name: "Remove Duplicate Lines", category: "text", shortDesc: "Remove duplicate lines from text", icon: "text", tags: ["cleanup", "text"], aiPowered: false, demoExample: null },
+        { id: 69, name: "Random Word Generator", category: "text", shortDesc: "Generate random words for inspiration", icon: "text", tags: ["writing", "creative"], aiPowered: false, demoExample: null },
+        { id: 70, name: "Lorem Ipsum Generator", category: "text", shortDesc: "Generate placeholder text for designs", icon: "text", tags: ["design", "placeholder"], aiPowered: false, demoExample: null },
+        { id: 71, name: "Password Generator", category: "text", shortDesc: "Create strong and secure passwords", icon: "text", tags: ["security", "privacy"], aiPowered: false, demoExample: null },
+        { id: 72, name: "Notes Pad", category: "text", shortDesc: "Simple notepad for quick notes", icon: "text", tags: ["productivity", "writing"], aiPowered: false, demoExample: null },
+        { id: 73, name: "Text to Binary", category: "text", shortDesc: "Convert text to binary code", icon: "text", tags: ["conversion", "coding"], aiPowered: false, demoExample: null },
+        { id: 74, name: "Binary to Text", category: "text", shortDesc: "Convert binary code to text", icon: "text", tags: ["conversion", "coding"], aiPowered: false, demoExample: null },
+        { id: 75, name: "Text to Hex", category: "text", shortDesc: "Convert text to hexadecimal values", icon: "text", tags: ["conversion", "coding"], aiPowered: false, demoExample: null },
+        { id: 76, name: "Hex to Text", category: "text", shortDesc: "Convert hexadecimal values to text", icon: "text", tags: ["conversion", "coding"], aiPowered: false, demoExample: null },
+        { id: 77, name: "Text Encrypt/Decrypt", category: "text", shortDesc: "Encrypt and decrypt text with a password", icon: "text", tags: ["security", "privacy"], aiPowered: false, demoExample: null },
+        { id: 78, name: "Font Changer", category: "text", shortDesc: "Change font styles for text", icon: "text", tags: ["formatting", "design"], aiPowered: false, demoExample: null },
+        { id: 79, name: "Emoji Translator", category: "text", shortDesc: "Translate text to emojis", icon: "text", tags: ["fun", "conversion"], aiPowered: false, demoExample: null },
+
+        // Image & Design (15)
+        { id: 80, name: "Image Resizer", category: "image", shortDesc: "Resize images to specific dimensions", icon: "image", tags: ["editing", "size"], aiPowered: false, demoExample: null },
+        { id: 81, name: "Image Compressor", category: "image", shortDesc: "Compress images without losing quality", icon: "image", tags: ["optimization", "size"], aiPowered: false, demoExample: "imgCompress" },
+        { id: 82, name: "Image Cropper", category: "image", shortDesc: "Crop images to remove unwanted areas", icon: "image", tags: ["editing", "adjust"], aiPowered: false, demoExample: null },
+        { id: 83, name: "Image Converter", category: "image", shortDesc: "Convert images between different formats", icon: "image", tags: ["conversion", "format"], aiPowered: false, demoExample: null },
+        { id: 84, name: "Black & White Filter", category: "image", shortDesc: "Convert color images to black and white", icon: "image", tags: ["filter", "effect"], aiPowered: false, demoExample: null },
+        { id: 85, name: "Image Watermark Tool", category: "image", shortDesc: "Add watermarks to protect your images", icon: "image", tags: ["editing", "protection"], aiPowered: false, demoExample: null },
+        { id: 86, name: "Collage Maker", category: "image", shortDesc: "Create photo collages from multiple images", icon: "image", tags: ["design", "layout"], aiPowered: false, demoExample: null },
+        { id: 87, name: "Meme Maker", category: "image", shortDesc: "Create memes with custom text and images", icon: "image", tags: ["fun", "social media"], aiPowered: false, demoExample: null },
+        { id: 88, name: "Circular Image Cropper", category: "image", shortDesc: "Crop images into perfect circles", icon: "image", tags: ["editing", "shape"], aiPowered: false, demoExample: null },
+        { id: 89, name: "Image Flip/Rotate", category: "image", shortDesc: "Flip and rotate images", icon: "image", tags: ["editing", "adjust"], aiPowered: false, demoExample: null },
+        { id: 90, name: "Image Color Picker", category: "image", shortDesc: "Extract colors from images", icon: "image", tags: ["design", "color"], aiPowered: false, demoExample: null },
+        { id: 91, name: "Favicon Generator", category: "image", shortDesc: "Create favicons for websites", icon: "image", tags: ["web", "design"], aiPowered: false, demoExample: null },
+        { id: 92, name: "Thumbnail Downloader", category: "image", shortDesc: "Download thumbnails from videos", icon: "image", tags: ["download", "video"], aiPowered: false, demoExample: null },
+        { id: 93, name: "Image Background Changer", category: "image", shortDesc: "Change or remove image backgrounds", icon: "image", tags: ["editing", "background"], aiPowered: false, demoExample: null },
+        { id: 94, name: "Image Blur Tool", category: "image", shortDesc: "Apply blur effects to images", icon: "image", tags: ["editing", "filter"], aiPowered: false, demoExample: null },
+
+        // Video & Audio (15)
+        { id: 95, name: "MP4 to MP3", category: "video", shortDesc: "Extract audio from MP4 videos", icon: "video", tags: ["conversion", "audio"], aiPowered: false, demoExample: null },
+        { id: 96, name: "MP3 Cutter", category: "video", shortDesc: "Trim and cut MP3 audio files", icon: "video", tags: ["editing", "audio"], aiPowered: false, demoExample: null },
+        { id: 97, name: "Audio Joiner", category: "video", shortDesc: "Join multiple audio files together", icon: "video", tags: ["editing", "audio"], aiPowered: false, demoExample: null },
+        { id: 98, name: "Audio Volume Booster", category: "video", shortDesc: "Increase volume of audio files", icon: "video", tags: ["editing", "audio"], aiPowered: false, demoExample: null },
+        { id: 99, name: "Audio Speed Changer", category: "video", shortDesc: "Change playback speed of audio", icon: "video", tags: ["editing", "audio"], aiPowered: false, demoExample: null },
+        { id: 100, name: "MP3 to WAV", category: "video", shortDesc: "Convert MP3 files to WAV format", icon: "video", tags: ["conversion", "audio"], aiPowered: false, demoExample: null },
+        { id: 101, name: "Video Compressor", category: "video", shortDesc: "Reduce video file size", icon: "video", tags: ["optimization", "size"], aiPowered: false, demoExample: null },
+        { id: 102, name: "Video to GIF", category: "video", shortDesc: "Convert video clips to animated GIFs", icon: "video", tags: ["conversion", "animation"], aiPowered: false, demoExample: null },
+        { id: 103, name: "GIF to Video", category: "video", shortDesc: "Convert GIF animations to video", icon: "video", tags: ["conversion", "animation"], aiPowered: false, demoExample: null },
+        { id: 104, name: "Screen Recorder", category: "video", shortDesc: "Record your computer screen", icon: "video", tags: ["recording", "capture"], aiPowered: false, demoExample: null },
+        { id: 105, name: "Webcam Recorder", category: "video", shortDesc: "Record video from your webcam", icon: "video", tags: ["recording", "camera"], aiPowered: false, demoExample: null },
+        { id: 106, name: "YouTube Video Downloader", category: "video", shortDesc: "Download videos from YouTube", icon: "video", tags: ["download", "video"], aiPowered: false, demoExample: null },
+        { id: 107, name: "YouTube Shorts Downloader", category: "video", shortDesc: "Download YouTube Shorts videos", icon: "video", tags: ["download", "video"], aiPowered: false, demoExample: null },
+        { id: 108, name: "Instagram Video Downloader", category: "video", shortDesc: "Download videos from Instagram", icon: "video", tags: ["download", "video"], aiPowered: false, demoExample: null },
+        { id: 109, name: "TikTok Downloader", category: "video", shortDesc: "Download videos from TikTok", icon: "video", tags: ["download", "video"], aiPowered: false, demoExample: null },
+
+        // Math & Calculators (15)
+        { id: 110, name: "Simple Calculator", category: "calculator", shortDesc: "Basic arithmetic calculator", icon: "calculator", tags: ["math", "basic"], aiPowered: false, demoExample: null },
+        { id: 111, name: "Scientific Calculator", category: "calculator", shortDesc: "Advanced scientific calculator", icon: "calculator", tags: ["math", "advanced"], aiPowered: false, demoExample: null },
+        { id: 112, name: "Age Calculator", category: "calculator", shortDesc: "Calculate age from birth date", icon: "calculator", tags: ["date", "time"], aiPowered: false, demoExample: null },
+        { id: 113, name: "BMI Calculator", category: "calculator", shortDesc: "Calculate Body Mass Index", icon: "calculator", tags: ["health", "fitness"], aiPowered: false, demoExample: null },
+        { id: 114, name: "Loan EMI Calculator", category: "calculator", shortDesc: "Calculate Equated Monthly Installments", icon: "calculator", tags: ["finance", "loan"], aiPowered: false, demoExample: null },
+        { id: 115, name: "Currency Converter", category: "calculator", shortDesc: "Convert between world currencies", icon: "calculator", tags: ["finance", "conversion"], aiPowered: false, demoExample: null },
+        { id: 116, name: "Unit Converter", category: "calculator", shortDesc: "Convert between different units", icon: "calculator", tags: ["conversion", "measurement"], aiPowered: false, demoExample: null },
+        { id: 117, name: "Percentage Calculator", category: "calculator", shortDesc: "Calculate percentages", icon: "calculator", tags: ["math", "basic"], aiPowered: false, demoExample: null },
+        { id: 118, name: "Discount Calculator", category: "calculator", shortDesc: "Calculate discounts and sale prices", icon: "calculator", tags: ["finance", "shopping"], aiPowered: false, demoExample: null },
+        { id: 119, name: "GST Calculator", category: "calculator", shortDesc: "Calculate Goods and Services Tax", icon: "calculator", tags: ["finance", "tax"], aiPowered: false, demoExample: null },
+        { id: 120, name: "Fraction Calculator", category: "calculator", shortDesc: "Calculate with fractions", icon: "calculator", tags: ["math", "basic"], aiPowered: false, demoExample: null },
+        { id: 121, name: "Average Calculator", category: "calculator", shortDesc: "Calculate averages of numbers", icon: "calculator", tags: ["math", "statistics"], aiPowered: false, demoExample: null },
+        { id: 122, name: "Date Difference Calculator", category: "calculator", shortDesc: "Calculate time between two dates", icon: "calculator", tags: ["date", "time"], aiPowered: false, demoExample: null },
+        { id: 123, name: "Random Number Generator", category: "calculator", shortDesc: "Generate random numbers", icon: "calculator", tags: ["math", "random"], aiPowered: false, demoExample: null },
+        { id: 124, name: "Matrix Calculator", category: "calculator", shortDesc: "Perform matrix operations", icon: "calculator", tags: ["math", "advanced"], aiPowered: false, demoExample: null },
+
+        // Misc (21 to reach 145 total)
+        { id: 125, name: "QR Code Generator", category: "misc", shortDesc: "Generate QR codes for URLs and text", icon: "misc", tags: ["generator", "sharing"], aiPowered: false, demoExample: "qr" },
+        { id: 126, name: "QR Code Scanner", category: "misc", shortDesc: "Scan QR codes with your webcam", icon: "misc", tags: ["scan", "detection"], aiPowered: false, demoExample: null },
+        { id: 127, name: "Barcode Generator", category: "misc", shortDesc: "Create barcodes for products", icon: "misc", tags: ["generator", "retail"], aiPowered: false, demoExample: null },
+        { id: 128, name: "URL Shortener", category: "misc", shortDesc: "Shorten long URLs", icon: "misc", tags: ["web", "sharing"], aiPowered: false, demoExample: null },
+        { id: 129, name: "IP Tracker", category: "misc", shortDesc: "Track and locate IP addresses", icon: "misc", tags: ["network", "security"], aiPowered: false, demoExample: null },
+        { id: 130, name: "Online Stopwatch", category: "misc", shortDesc: "Digital stopwatch for timing", icon: "misc", tags: ["time", "productivity"], aiPowered: false, demoExample: null },
+        { id: 131, name: "Online Timer", category: "misc", shortDesc: "Countdown timer with alarm", icon: "misc", tags: ["time", "productivity"], aiPowered: false, demoExample: null },
+        { id: 132, name: "World Clock", category: "misc", shortDesc: "Check time in different timezones", icon: "misc", tags: ["time", "world"], aiPowered: false, demoExample: null },
+        { id: 133, name: "Calendar Generator", category: "misc", shortDesc: "Create and print custom calendars", icon: "misc", tags: ["time", "planning"], aiPowered: false, demoExample: null },
+        { id: 134, name: "Weather Forecast Tool", category: "misc", shortDesc: "Check weather forecasts", icon: "misc", tags: ["weather", "information"], aiPowered: false, demoExample: null },
+        { id: 135, name: "Dictionary", category: "misc", shortDesc: "Look up word definitions", icon: "misc", tags: ["reference", "language"], aiPowered: false, demoExample: null },
+        { id: 136, name: "Translator", category: "misc", shortDesc: "Translate text between languages", icon: "misc", tags: ["language", "conversion"], aiPowered: false, demoExample: null },
+        { id: 137, name: "Morse Code Translator", category: "misc", shortDesc: "Convert text to Morse code and back", icon: "misc", tags: ["conversion", "communication"], aiPowered: false, demoExample: null },
+        { id: 138, name: "Resume Builder", category: "misc", shortDesc: "Create professional resumes", icon: "misc", tags: ["career", "productivity"], aiPowered: false, demoExample: null },
+        { id: 139, name: "Business Card Generator", category: "misc", shortDesc: "Design and print business cards", icon: "misc", tags: ["design", "business"], aiPowered: false, demoExample: null },
+        { id: 140, name: "Fake Name Generator", category: "misc", shortDesc: "Generate random fake names", icon: "misc", tags: ["generator", "privacy"], aiPowered: false, demoExample: null },
+        { id: 141, name: "Fake Address Generator", category: "misc", shortDesc: "Generate random fake addresses", icon: "misc", tags: ["generator", "privacy"], aiPowered: false, demoExample: null },
+        { id: 142, name: "Invoice Generator", category: "misc", shortDesc: "Create professional invoices", icon: "misc", tags: ["business", "finance"], aiPowered: false, demoExample: null },
+        { id: 143, name: "Privacy Policy Generator", category: "misc", shortDesc: "Generate privacy policy for websites", icon: "misc", tags: ["legal", "web"], aiPowered: false, demoExample: null },
+        { id: 144, name: "Terms & Conditions Generator", category: "misc", shortDesc: "Generate terms and conditions", icon: "misc", tags: ["legal", "web"], aiPowered: false, demoExample: null },
+        { id: 145, name: "Color Picker", category: "misc", shortDesc: "Select and identify colors", icon: "misc", tags: ["design", "color"], aiPowered: false, demoExample: null }
+    ];
+
+    // Category information
+    const CATEGORIES = [
+        { id: "all", name: "All Tools", count: TOOLS.length, icon: "all" },
+        { id: "ai", name: "AI Tools", count: TOOLS.filter(tool => tool.category === "ai").length, icon: "ai" },
+        { id: "pdf", name: "PDF Tools", count: TOOLS.filter(tool => tool.category === "pdf").length, icon: "pdf" },
+        { id: "seo", name: "SEO Tools", count: TOOLS.filter(tool => tool.category === "seo").length, icon: "seo" },
+        { id: "text", name: "Text Tools", count: TOOLS.filter(tool => tool.category === "text").length, icon: "text" },
+        { id: "image", name: "Image Tools", count: TOOLS.filter(tool => tool.category === "image").length, icon: "image" },
+        { id: "video", name: "Video Tools", count: TOOLS.filter(tool => tool.category === "video").length, icon: "video" },
+        { id: "calculator", name: "Calculators", count: TOOLS.filter(tool => tool.category === "calculator").length, icon: "calculator" },
+        { id: "misc", name: "Miscellaneous", count: TOOLS.filter(tool => tool.category === "misc").length, icon: "misc" }
+    ];
+
+    // SVG Icons for tools and categories
+    const SVG_ICONS = {
+        ai: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>`,
+        pdf: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>`,
+        seo: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>`,
+        text: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>`,
+        image: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" width="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`,
+        video: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" width="14" rx="2" ry="2"></rect></svg>`,
+        calculator: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" width="20" rx="2" ry="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="16" y2="18"></line><line x1="12" y1="10" x2="12" y2="18"></line></svg>`,
+        misc: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>`,
+        all: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>`
+    };
+
+    // App State
+    let state = {
+        filteredTools: TOOLS,
+        displayedTools: 24,
+        currentCategory: 'all',
+        currentSort: 'popular',
+        searchQuery: '',
+        currentModalTool: null
+    };
+
+    // DOM Elements
+    const elements = {
+        header: document.getElementById('header'),
+        menuToggle: document.getElementById('menu-toggle'),
+        headerNav: document.getElementById('header-nav'),
+        searchInput: document.getElementById('search-input'),
+        categoryChips: document.getElementById('category-chips'),
+        sortSelect: document.getElementById('sort-select'),
+        toolsGrid: document.getElementById('tools-grid'),
+        loadMoreBtn: document.getElementById('load-more'),
+        categoriesCarousel: document.getElementById('categories-carousel'),
+        featuredGrid: document.getElementById('featured-grid'),
+        signupForm: document.getElementById('signup-form'),
+        toolModal: document.getElementById('tool-modal'),
+        modalClose: document.getElementById('modal-close'),
+        modalTitle: document.getElementById('modal-title'),
+        modalIcon: document.getElementById('modal-icon'),
+        modalCategory: document.getElementById('modal-category'),
+        modalDescription: document.getElementById('modal-description'),
+        modalDemoContent: document.getElementById('modal-demo-content'),
+        tryInlineBtn: document.getElementById('try-inline'),
+        openFullToolBtn: document.getElementById('open-full-tool'),
+        toolsCount: document.getElementById('tools-count'),
+        usersCount: document.getElementById('users-count'),
+        processCount: document.getElementById('process-count')
+    };
+
+    // Initialize the application
+    function init() {
+        renderToolsGrid();
+        renderCategories();
+        renderFeaturedTools();
+        setupEventListeners();
+        animateCounters();
+    }
+
+    // Set up event listeners
+    function setupEventListeners() {
+        // Mobile menu toggle
+        elements.menuToggle.addEventListener('click', toggleMobileMenu);
+        
+        // Sticky header on scroll
+        window.addEventListener('scroll', throttle(handleScroll, 100));
+        
+        // Search functionality
+        elements.searchInput.addEventListener('input', throttle(handleSearch, 300));
+        
+        // Category filtering
+        elements.categoryChips.addEventListener('click', handleCategoryFilter);
+        
+        // Sorting
+        elements.sortSelect.addEventListener('change', handleSortChange);
+        
+        // Load more tools
+        elements.loadMoreBtn.addEventListener('click', handleLoadMore);
+        
+        // Category carousel clicks
+        elements.categoriesCarousel.addEventListener('click', handleCategoryCarouselClick);
+        
+        // Signup form submission
+        elements.signupForm.addEventListener('submit', handleSignup);
+        
+        // Modal close
+        elements.modalClose.addEventListener('click', closeModal);
+        elements.toolModal.addEventListener('click', (e) => {
+            if (e.target === elements.toolModal) closeModal();
+        });
+        
+        // Modal actions
+        elements.tryInlineBtn.addEventListener('click', handleTryInline);
+        elements.openFullToolBtn.addEventListener('click', handleOpenFullTool);
+        
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    }
+
+    // Toggle mobile menu
+    function toggleMobileMenu() {
+        elements.menuToggle.classList.toggle('header__menu-toggle--open');
+        elements.headerNav.classList.toggle('header__nav--open');
+    }
+
+    // Handle scroll for sticky header
+    function handleScroll() {
+        if (window.scrollY > 50) {
+            elements.header.classList.add('header--scrolled');
+        } else {
+            elements.header.classList.remove('header--scrolled');
+        }
+    }
+
+    // Handle search input
+    function handleSearch() {
+        state.searchQuery = elements.searchInput.value.toLowerCase().trim();
+        filterTools();
+    }
+
+    // Handle category filter
+    function handleCategoryFilter(e) {
+        if (e.target.classList.contains('hero__category-chip')) {
+            const category = e.target.dataset.category;
+            state.currentCategory = category;
+            
+            // Update active chip
+            document.querySelectorAll('.hero__category-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            e.target.classList.add('active');
+            
+            filterTools();
+        }
+    }
+
+    // Handle category carousel click
+    function handleCategoryCarouselClick(e) {
+        const categoryItem = e.target.closest('.categories__item');
+        if (categoryItem) {
+            const category = categoryItem.dataset.category;
+            state.currentCategory = category;
+            
+            // Scroll to tools section
+            document.getElementById('tools').scrollIntoView({ behavior: 'smooth' });
+            
+            filterTools();
+        }
+    }
+
+    // Handle sort change
+    function handleSortChange() {
+        state.currentSort = elements.sortSelect.value;
+        sortTools();
+    }
+
+    // Handle load more
+    function handleLoadMore() {
+        state.displayedTools += 24;
+        renderToolsGrid();
+        
+        // Hide load more button if all tools are displayed
+        if (state.displayedTools >= state.filteredTools.length) {
+            elements.loadMoreBtn.style.display = 'none';
+        }
+    }
+
+    // Handle signup form submission
+    function handleSignup(e) {
+        e.preventDefault();
+        const email = e.target.querySelector('input[type="email"]').value;
+        
+        // Basic validation
+        if (!validateEmail(email)) {
+            alert('Please enter a valid email address.');
+            return;
+        }
+        
+        // Here you would typically send the data to a server
+        alert('Thank you for signing up! You will receive an email shortly.');
+        e.target.reset();
+    }
+
+    // Handle try inline button click
+    function handleTryInline() {
+        if (state.currentModalTool) {
+            const demoElement = document.getElementById('tool-demo');
+            if (demoElement) {
+                demoElement.style.display = 'block';
+            }
+            elements.tryInlineBtn.style.display = 'none';
+        }
+    }
+
+    // Handle open full tool button click
+    function handleOpenFullTool() {
+        if (state.currentModalTool) {
+            // In a real implementation, this would navigate to the tool page
+            alert(`Redirecting to ${state.currentModalTool.name} tool page...`);
+            closeModal();
+        }
+    }
+
+    // Filter tools based on search query and category
+    function filterTools() {
+        state.filteredTools = TOOLS.filter(tool => {
+            const matchesSearch = state.searchQuery === '' || 
+                tool.name.toLowerCase().includes(state.searchQuery) ||
+                tool.shortDesc.toLowerCase().includes(state.searchQuery) ||
+                tool.tags.some(tag => tag.toLowerCase().includes(state.searchQuery));
+            
+            const matchesCategory = state.currentCategory === 'all' || tool.category === state.currentCategory;
+            
+            return matchesSearch && matchesCategory;
+        });
+        
+        state.displayedTools = 24;
+        sortTools();
+    }
+
+    // Sort tools based on current sort option
+    function sortTools() {
+        switch (state.currentSort) {
+            case 'popular':
+                // In a real app, this would use actual popularity data
+                state.filteredTools.sort((a, b) => a.id - b.id);
+                break;
+            case 'new':
+                state.filteredTools.sort((a, b) => b.id - a.id);
+                break;
+            case 'az':
+                state.filteredTools.sort((a, b) => a.name.localeCompare(b.name));
+                break;
+        }
+        
+        renderToolsGrid();
+    }
+
+    // Render tools grid
+    function renderToolsGrid() {
+        const toolsToShow = state.filteredTools.slice(0, state.displayedTools);
+        
+        if (toolsToShow.length === 0) {
+            elements.toolsGrid.innerHTML = `<div class="text-center" style="grid-column: 1 / -1; padding: 3rem;">${STRINGS.noResults}</div>`;
+            elements.loadMoreBtn.style.display = 'none';
+            return;
+        }
+        
+        elements.toolsGrid.innerHTML = toolsToShow.map(tool => `
+            <div class="tools__card" data-tool-id="${tool.id}">
+                ${tool.aiPowered ? '<span class="tools__ai-badge">AI</span>' : ''}
+                <div class="tools__card-content">
+                    <div class="tools__card-header">
+                        <div class="tools__card-icon">${SVG_ICONS[tool.category]}</div>
+                        <h4 class="tools__card-title">${tool.name}</h4>
+                    </div>
+                    <p class="tools__card-description">${tool.shortDesc}</p>
+                    <div class="tools__card-actions">
+                        <span class="tools__card-category">${CATEGORIES.find(c => c.id === tool.category).name}</span>
+                        <button class="tools__card-button" data-action="open-tool" data-tool-id="${tool.id}">${STRINGS.openTool}</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        
+        // Add event listeners to tool cards
+        document.querySelectorAll('[data-action="open-tool"]').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const toolId = parseInt(e.target.dataset.toolId);
+                openToolModal(toolId);
+            });
+        });
+        
+        // Show/hide load more button
+        elements.loadMoreBtn.style.display = state.displayedTools < state.filteredTools.length ? 'block' : 'none';
+    }
+
+    // Render categories carousel
+    function renderCategories() {
+        elements.categoriesCarousel.innerHTML = CATEGORIES.map(category => `
+            <div class="categories__item" data-category="${category.id}">
+                <div class="categories__icon">${SVG_ICONS[category.icon]}</div>
+                <h4 class="categories__name">${category.name}</h4>
+                <p class="categories__count">${category.count} Tools</p>
+            </div>
+        `).join('');
+    }
+
+    // Render featured tools
+    function renderFeaturedTools() {
+        // Select 6 random tools for featured section
+        const featuredTools = [...TOOLS].sort(() => 0.5 - Math.random()).slice(0, 6);
+        
+        elements.featuredGrid.innerHTML = featuredTools.map(tool => `
+            <div class="featured__card">
+                <div class="featured__image">
+                    ${SVG_ICONS[tool.category]}
+                </div>
+                <div class="featured__content">
+                    <h3 class="featured__title">${tool.name}</h3>
+                    <p class="featured__description">${tool.shortDesc}</p>
+                    <button class="featured__button" data-action="open-tool" data-tool-id="${tool.id}">${STRINGS.openTool}</button>
+                </div>
+            </div>
+        `).join('');
+        
+        // Add event listeners to featured tool buttons
+        document.querySelectorAll('#featured-grid [data-action="open-tool"]').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const toolId = parseInt(e.target.dataset.toolId);
+                openToolModal(toolId);
+            });
+        });
+    }
+
+    // Open tool modal
+    function openToolModal(toolId) {
+        const tool = TOOLS.find(t => t.id === toolId);
+        if (!tool) return;
+        
+        state.currentModalTool = tool;
+        
+        // Update modal content
+        elements.modalIcon.innerHTML = SVG_ICONS[tool.category];
+        elements.modalTitle.querySelector('span:last-child').textContent = tool.name;
+        elements.modalCategory.textContent = CATEGORIES.find(c => c.id === tool.category).name;
+        elements.modalDescription.textContent = tool.shortDesc;
+        
+        // Reset try inline button
+        elements.tryInlineBtn.style.display = tool.demoExample ? 'block' : 'none';
+        
+        // Load demo content if available
+        if (tool.demoExample) {
+            loadDemoContent(tool.demoExample);
+        } else {
+            elements.modalDemoContent.innerHTML = `
+                <p>This is a placeholder for the ${tool.name} tool. In a real implementation, this area would contain either:</p>
+                <ul>
+                    <li>An embedded iframe pointing to the actual tool</li>
+                    <li>An inline implementation of the tool functionality</li>
+                    <li>API integration notes for developers</li>
+                </ul>
+                <p>To implement this tool, you would need to:</p>
+                <ol>
+                    <li>Create the backend functionality (if required)</li>
+                    <li>Build the frontend interface</li>
+                    <li>Connect the frontend to the backend via API calls</li>
+                    <li>Test the tool thoroughly</li>
+                </ol>
+            `;
+        }
+        
+        // Show modal
+        elements.toolModal.classList.add('modal--open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Close modal
+    function closeModal() {
+        elements.toolModal.classList.remove('modal--open');
+        document.body.style.overflow = '';
+        
+        // Reset modal state after transition
+        setTimeout(() => {
+            state.currentModalTool = null;
+        }, 300);
+    }
+
+    // Load demo content based on tool type
+    function loadDemoContent(demoType) {
+        switch (demoType) {
+            case 'qr':
+                elements.modalDemoContent.innerHTML = `
+                    <div class="tool-demo">
+                        <h4 class="modal__demo-title">QR Code Generator Demo</h4>
+                        <div class="tool-demo__input">
+                            <label class="tool-demo__label" for="qr-text">Enter text or URL:</label>
+                            <input type="text" id="qr-text" class="tool-demo__input-field" placeholder="https://example.com" value="https://multitools.example.com">
+                        </div>
+                        <button class="tool-demo__button" id="generate-qr">Generate QR Code</button>
+                        <div class="tool-demo__output">
+                            <div class="tool-demo__qr-code" id="qr-code"></div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('generate-qr').addEventListener('click', generateQRCode);
+                // Generate initial QR code
+                setTimeout(generateQRCode, 100);
+                break;
+                
+            case 'wordCount':
+                elements.modalDemoContent.innerHTML = `
+                    <div class="tool-demo">
+                        <h4 class="modal__demo-title">Text Counter Demo</h4>
+                        <div class="tool-demo__input">
+                            <label class="tool-demo__label" for="text-input">Enter text to analyze:</label>
+                            <textarea id="text-input" class="tool-demo__textarea" placeholder="Type or paste your text here...">This is a sample text to demonstrate the word counter tool. It counts words, characters, sentences, and more.</textarea>
+                        </div>
+                        <div class="tool-demo__result">
+                            <p><strong>Word Count:</strong> <span id="word-count">0</span></p>
+                            <p><strong>Character Count (with spaces):</strong> <span id="char-count-with-spaces">0</span></p>
+                            <p><strong>Character Count (no spaces):</strong> <span id="char-count-no-spaces">0</span></p>
+                            <p><strong>Sentence Count:</strong> <span id="sentence-count">0</span></p>
+                            <p><strong>Reading Time:</strong> <span id="reading-time">0</span> minutes</p>
+                        </div>
+                    </div>
+                `;
+                
+                const textInput = document.getElementById('text-input');
+                textInput.addEventListener('input', updateTextStats);
+                // Calculate initial stats
+                updateTextStats();
+                break;
+                
+            case 'imgCompress':
+                elements.modalDemoContent.innerHTML = `
+                    <div class="tool-demo">
+                        <h4 class="modal__demo-title">Image Compressor Demo</h4>
+                        <div class="tool-demo__input">
+                            <label class="tool-demo__label" for="image-upload">Upload an image:</label>
+                            <input type="file" id="image-upload" class="tool-demo__input-field" accept="image/*">
+                        </div>
+                        <div class="tool-demo__image-container">
+                            <div class="tool-demo__image-wrapper">
+                                <h5>Original Image</h5>
+                                <img src="" id="original-image" class="tool-demo__image" alt="Original image">
+                                <p class="tool-demo__image-info" id="original-info">Size: 0 KB</p>
+                            </div>
+                            <div class="tool-demo__image-wrapper">
+                                <h5>Compressed Image</h5>
+                                <img src="" id="compressed-image" class="tool-demo__image" alt="Compressed image">
+                                <p class="tool-demo__image-info" id="compressed-info">Size: 0 KB</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('image-upload').addEventListener('change', handleImageUpload);
+                break;
+        }
+    }
+
+    // Generate QR code
+    function generateQRCode() {
+        const text = document.getElementById('qr-text').value || 'https://multitools.example.com';
+        const qrCodeDiv = document.getElementById('qr-code');
+        
+        // Clear previous QR code
+        qrCodeDiv.innerHTML = '';
+        
+        // In a real implementation, you would use a QR code library
+        // This is a simplified visualization for demo purposes
+        const size = 150;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        
+        // Draw background
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+        
+        // Draw pattern (simplified QR code)
+        ctx.fillStyle = '#000000';
+        
+        // Position markers
+        ctx.fillRect(10, 10, 30, 30);
+        ctx.fillRect(size - 40, 10, 30, 30);
+        ctx.fillRect(10, size - 40, 30, 30);
+        
+        // Center marker
+        ctx.fillRect(size/2 - 10, size/2 - 10, 20, 20);
+        
+        // Convert to data URL and display
+        const img = document.createElement('img');
+        img.src = canvas.toDataURL('image/png');
+        img.alt = 'QR Code';
+        qrCodeDiv.appendChild(img);
+    }
+
+    // Update text statistics
+    function updateTextStats() {
+        const text = document.getElementById('text-input').value;
+        
+        // Word count (split by whitespace and filter empty strings)
+        const words = text.trim() ? text.trim().split(/\s+/).filter(word => word.length > 0) : [];
+        const wordCount = words.length;
+        
+        // Character counts
+        const charCountWithSpaces = text.length;
+        const charCountNoSpaces = text.replace(/\s/g, '').length;
+        
+        // Sentence count (split by sentence-ending punctuation)
+        const sentences = text.trim() ? text.split(/[.!?]+/).filter(s => s.trim().length > 0) : [];
+        const sentenceCount = sentences.length;
+        
+        // Reading time (assuming 225 words per minute)
+        const readingTime = Math.ceil(wordCount / 225);
+        
+        // Update DOM
+        document.getElementById('word-count').textContent = wordCount;
+        document.getElementById('char-count-with-spaces').textContent = charCountWithSpaces;
+        document.getElementById('char-count-no-spaces').textContent = charCountNoSpaces;
+        document.getElementById('sentence-count').textContent = sentenceCount;
+        document.getElementById('reading-time').textContent = readingTime;
+    }
+
+    // Handle image upload for compression demo
+    function handleImageUpload(e) {
+        const file = e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const img = new Image();
+            img.onload = function() {
+                // Display original image
+                const originalImg = document.getElementById('original-image');
+                originalImg.src = event.target.result;
+                
+                // Show original file size
+                const originalSize = (file.size / 1024).toFixed(2);
+                document.getElementById('original-info').textContent = `Size: ${originalSize} KB`;
+                
+                // Simulate compression (in a real tool, this would use actual compression algorithms)
+                simulateImageCompression(img, originalSize);
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Simulate image compression
+    function simulateImageCompression(img, originalSize) {
+        // Create a canvas to work with the image
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas dimensions (reduce size for "compression")
+        const maxWidth = 600;
+        const scale = Math.min(1, maxWidth / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        
+        // Draw image on canvas
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        
+        // Get compressed image as data URL (with reduced quality)
+        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.7);
+        
+        // Display compressed image
+        const compressedImg = document.getElementById('compressed-image');
+        compressedImg.src = compressedDataUrl;
+        
+        // Calculate compressed size (approximate)
+        const compressedSize = (compressedDataUrl.length * 0.75 / 1024).toFixed(2);
+        document.getElementById('compressed-info').textContent = `Size: ${compressedSize} KB (${Math.round((1 - compressedSize/originalSize) * 100)}% reduction)`;
+    }
+
+    // Animate counters in stats section
+    function animateCounters() {
+        animateCounter(elements.toolsCount, 0, 145, 1500);
+        animateCounter(elements.usersCount, 0, 100, 2000);
+        animateCounter(elements.processCount, 0, 1.5, 2500);
+    }
+
+    // Animate a counter from start to end
+    function animateCounter(element, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const value = progress * (end - start) + start;
+            
+            if (end % 1 === 0) {
+                // Integer value
+                element.textContent = Math.floor(value);
+            } else {
+                // Float value
+                element.textContent = value.toFixed(1);
+            }
+            
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            } else {
+                element.textContent = end % 1 === 0 ? end : end.toFixed(1);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+
+    // Validate email address
+    function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    // Throttle function for performance
+    function throttle(func, limit) {
+        let inThrottle;
+        return function() {
+            const args = arguments;
+            const context = this;
+            if (!inThrottle) {
+                func.apply(context, args);
+                inThrottle = true;
+                setTimeout(() => inThrottle = false, limit);
+            }
+        };
+    }
+
+    // Initialize the app when DOM is loaded
+    document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
